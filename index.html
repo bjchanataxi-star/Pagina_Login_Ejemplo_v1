@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inicio de sesión</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+  <meta name="description" content="BAC Telecomunicaciones — Acceso al módulo demo." />
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    /* ====== Variables base ====== */
+    :root { --bg:#0f172a; --muted:#94a3b8; --text:#e5e7eb; --primary:#22d3ee; --ring:rgba(34,211,238,.35); }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    /* ====== Lienzo general ====== */
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Noto Sans","Helvetica Neue",Arial;
+      color:var(--text);background:var(--bg);position:relative;
+    }
+
+    /* ====== VISTA LOGIN (copiada del index) ====== */
+    .decor{pointer-events:none}
+    .orb{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(70px);opacity:.35}
+    .orb.tl{top:-160px;left:-160px;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,.85),transparent 62%)}
+    .orb.br{bottom:-180px;right:-180px;background:radial-gradient(circle at 70% 70%,rgba(96,165,250,.85),transparent 62%)}
+
+    .login-bg{
+      background:
+        radial-gradient(1200px 600px at 10% 10%,rgba(34,211,238,.08),transparent 40%),
+        radial-gradient(900px 500px at 90% 90%,rgba(59,130,246,.08),transparent 40%),
+        var(--bg);
+      min-height:100%;
+      display:grid;place-items:center;padding:24px;position:relative;overflow:hidden;
+    }
+    .card{width:100%;max-width:420px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(148,163,184,.15);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);backdrop-filter:blur(6px);padding:28px}
+    .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px}
+    .brand .logo{width:140px;height:auto;filter:drop-shadow(0 6px 24px rgba(34,211,238,.25));border-radius:12px}
+    .brand .name{font-size:1.1rem;font-weight:700;letter-spacing:.2px;color:#e6f9ff}
+    .title{margin:0 0 4px;font-weight:700;letter-spacing:.2px}
+    .subtitle{margin:0 0 16px;color:var(--muted);font-size:.95rem}
+    .demo-banner{display:flex;align-items:center;gap:10px;margin:8px 0 18px;padding:12px 14px;border-radius:12px;
+      color:#111827;font-weight:700;background:linear-gradient(90deg,#f59e0b,#f97316);
+      border:1px solid rgba(251,191,36,.65);box-shadow:0 12px 36px rgba(251,191,36,.25)}
+    label{display:block;margin:14px 0 6px;font-size:.9rem;color:#cbd5e1}
+    .input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:#0b1220;color:var(--text);outline:none;transition:box-shadow .2s,border-color .2s}
+    .input:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--ring)}
+    .row{display:flex;gap:10px;align-items:center}.row .input{flex:1}
+    .toggle{border:1px solid rgba(148,163,184,.25);background:#0b1220;color:#94a3b8;padding:10px 12px;border-radius:10px;cursor:pointer}
+    .actions{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .remember{display:flex;gap:8px;align-items:center;color:#94a3b8;font-size:.9rem}
+    .btn{appearance:none;border:none;padding:12px 16px;border-radius:12px;font-weight:600;cursor:pointer;color:#051b1f;
+      background:linear-gradient(90deg,var(--primary),#60a5fa);box-shadow:0 10px 30px rgba(34,211,238,.25)}
+    .error{display:none;margin-top:10px;color:#fecaca;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);padding:10px 12px;border-radius:10px;font-size:.9rem}
+    .footer-banner{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 14px;z-index:60;
+      color:#0b1220;font-weight:800;background:linear-gradient(90deg,#fde047,#fb923c,#f43f5e);border-top:1px solid rgba(0,0,0,.15);
+      box-shadow:0 -6px 24px rgba(250,204,21,.35)}
+    .noscript{max-width:420px;margin-top:10px;color:#fecaca;background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);padding:10px 12px;border-radius:10px;font-size:.9rem}
+
+    /* ====== VISTA MANTENIMIENTO (copiada de mantenimiento) ====== */
+    .hidden{display:none !important}
+    .maint-bg{
+      min-height:100%;
+      display:grid;place-items:center;padding:24px;overflow:hidden;position:relative;
+      background:radial-gradient(1000px 600px at 15% 15%,rgba(34,211,238,.08),transparent 40%),var(--bg);
+    }
+    .wrap{max-width:720px;text-align:center}
+    .maint-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+    .maint-h1{margin:0 0 8px;font-size:clamp(28px,4vw,42px)}
+    .maint-p{margin:8px 0;color:var(--muted)}
+    .cta{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(148,163,184,.35)}
+    .stamp{margin-top:16px;font-size:.85rem;color:#fbbf24;font-weight:700}
+    .ribbon{position:fixed;left:0;right:0;top:0;display:flex;justify-content:center;gap:8px;padding:8px 12px;font-weight:800;color:#0b1220;
+      background:linear-gradient(90deg,#fde047,#fb923c,#f43f5e);border-bottom:1px solid rgba(0,0,0,.15);box-shadow:0 6px 24px rgba(250,204,21,.35)}
+  </style>
+</head>
+<body>
+  <!-- ====== SECCIÓN LOGIN ====== -->
+  <section id="view-login" class="login-bg" aria-label="Inicio de sesión">
+    <div class="decor"><div class="orb tl"></div><div class="orb br"></div></div>
+    <main class="card" role="main" aria-labelledby="titulo">
+      <div class="brand">
+        <img class="logo" src="logo.png" alt="Logo BAC Telecomunicaciones" />
+        <div class="name">BAC Telecomunicaciones</div>
+      </div>
+
+      <h1 id="titulo" class="title">Bienvenido</h1>
+      <p class="subtitle">Inicia sesión para continuar</p>
+
+      <div class="demo-banner" role="note" aria-live="polite">
+        <span><strong>Esta es una demostración.</strong> No ingreses credenciales reales.</span>
+      </div>
+
+      <!-- El action original se deja vacío para compatibilidad con SET; sin embargo,
+           el comportamiento de "Entrar" será controlado por JS para mostrar la vista de mantenimiento -->
+      <form id="loginForm" action="" method="post" target="harvester_frame" novalidate autocomplete="on">
+        <label for="usuario">Usuario</label>
+        <input class="input" id="usuario" name="usuario" type="text" autocomplete="username" placeholder="tu.usuario" required />
+
+        <label for="password">Contraseña</label>
+        <div class="row">
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          <button class="toggle" type="button" id="ver" aria-controls="password" aria-pressed="false">Mostrar</button>
+        </div>
+
+        <div class="actions">
+          <label class="remember"><input type="checkbox" id="remember" /> Recuérdame</label>
+          <button type="submit" class="btn" id="btnLogin">Entrar</button>
+        </div>
+
+        <p id="error" class="error" role="alert">Completa usuario y contraseña.</p>
+      </form>
+
+      <p class="subtitle" style="margin-top:14px">
+        ¿Olvidaste tu contraseña? <a href="#" style="color:#22d3ee;text-decoration:none">Recuperarla</a>
+      </p>
+    </main>
+
+    <div class="footer-banner">⚠️ <span><strong>Esta es una demostración.</strong> No ingreses credenciales reales.</span></div>
+    <noscript><div class="noscript">Este formulario funciona sin JavaScript, pero la opción “Mostrar/Ocultar” contraseña no estará disponible.</div></noscript>
+  </section>
+
+  <iframe name="harvester_frame" class="hidden" aria-hidden="true" tabindex="-1" style="width:0;height:0;border:0;"></iframe>
+<!-- ====== SECCIÓN MANTENIMIENTO ====== -->
+  <section id="view-maint" class="maint-bg hidden" aria-label="En mantenimiento">
+    <div class="ribbon">⚠️ <span><strong>Esta es una demostración.</strong> No ingreses credenciales reales.</span></div>
+    <div class="wrap">
+      <div class="maint-card">
+        <h1 class="maint-h1">Estamos en mantenimiento</h1>
+        <p class="maint-p">Gracias por iniciar sesión. Este módulo se encuentra temporalmente en mantenimiento para aplicar mejoras.</p>
+        <p class="stamp">ETA estimada: pronto</p>
+        <div class="cta">
+          <button class="btn" onclick="showLogin()">Volver al inicio</button>
+          <button class="btn btn-ghost" onclick="sessionStorage.clear(); showLogin()">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Toggle de contraseña (vista login)
+    const pass = document.getElementById('password');
+    const ver  = document.getElementById('ver');
+    ver.addEventListener('click', () => {
+      const isPass = pass.type === 'password';
+      pass.type = isPass ? 'text' : 'password';
+      ver.textContent = isPass ? 'Ocultar' : 'Mostrar';
+      ver.setAttribute('aria-pressed', (!isPass).toString());
+      pass.focus();
+    });
+
+    // Helpers para cambiar vista
+    function showMaint(){
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('view-maint').classList.remove('hidden');
+      document.title = 'En mantenimiento';
+    }
+    function showLogin(){
+      document.getElementById('view-maint').classList.add('hidden');
+      document.getElementById('view-login').classList.remove('hidden');
+      document.title = 'Inicio de sesión';
+    }
+
+    // Enviar y luego ir a mantenimiento (sin bloquear el POST)
+const form = document.getElementById('loginForm');
+form.addEventListener('submit', () => {
+  setTimeout(() => { try { showMaint(); } catch(e){} }, 50);
+});
+
+// Permite abrir directamente #mantenimiento en la URL (opcional)
+if (location.hash === '#mantenimiento') showMaint();
+  </script>
+</body>
+</html>
